@@ -4,18 +4,21 @@ M.Sc. student in **Computational Biology and Bioinformatics** at the University 
 
 I work at the intersection of **machine learning, drug discovery and computational biomedicine**.
 
-## Featured project
+## Featured projects
+
+### [pde10a-drug-discovery-pipeline](https://github.com/enginbekirovski/pde10a-drug-discovery-pipeline)
+My undergraduate thesis pipeline for finding candidate PDE10A inhibitors, from public bioactivity data to a short list of prioritised compounds.
+
+```
+ChEMBL curation → ML jury model → virtual screening → docking → ADMET profiling → ranking
+```
+
+- ML classifier with ROC-AUC 0.987 on a held-out test set
+- 249,455 screened compounds narrowed to 173 predicted actives; top 100 docked with AutoDock Vina
+- Python, RDKit, scikit-learn, XGBoost, LightGBM, Optuna
 
 ### [pde10a-virtual-screening](https://github.com/enginbekirovski/pde10a-virtual-screening)
-Command-line tool that screens a molecular library against a trained PDE10A inhibitor classifier. It grew out of my undergraduate thesis on computational drug discovery.
-
-```
-input SMILES → clean → Lipinski Ro5 → applicability domain → ML probability → ranked hits + plots
-```
-
-- Python, RDKit, scikit-learn, XGBoost, LightGBM
-- Soft-voting ensemble (ExtraTrees + XGBoost + LightGBM) on ECFP4/ECFP6, MACCS and physicochemical features
-- Chunked, parallel featurization so large libraries run without loading everything into memory
+The screening stage of that pipeline as a clean command-line tool, with chunked, parallel featurization so large libraries run without loading everything into memory.
 
 ## Other projects
 
